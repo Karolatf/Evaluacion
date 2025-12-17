@@ -5,6 +5,7 @@ const prompt = PromptSync();  //Crea la funcion/inicializa para leer desde conso
 //Aqui se importan las funciones que se encuentran en cada ejercicio en la carpeta de modulos
 import { ejecutarEjercicio1 } from "./modulos/Ejercicio1.js";
 import { ejecutarEjercicio2 } from "./modulos/ejercicio2.js";
+import { ejecutarEjercicio3 } from "./modulos/ejercicio3.js";
 
 //Este es un Menu basico para que el usuario pueda elegir que ejercicio ejecutar
 function mostrarMenu() {
@@ -125,10 +126,70 @@ while (!cerrarMenu) {   //El bucle while es el motor principal que mantiene la a
             break;
         
         case "3":
+            //AQUI LOS DATOS DE ENTRADA EJERCICIO 3
+            //Arreglo de solicitudes de acceso con datos correctos e incorrectos
+            const solicitudes3 = [
+                {
+                    id: 1,
+                    nombre: "Carlos",
+                    edad: 25,
+                    rol: "usuario",
+                    permisos: ["leer", "escribir"],
+                    estado: "pendiente",
+                    aceptoCondiciones: true
+                },
+                {
+                    id: 2,
+                    nombre: "María",
+                    edad: 17,  //Edad menor a 18 para generar error
+                    rol: "moderador",
+                    permisos: ["leer", "escribir", "moderar"],
+                    estado: "pendiente",
+                    aceptoCondiciones: true
+                },
+                {
+                    id: 3,
+                    nombre: "Pedro",
+                    edad: 30,
+                    rol: "usuario",
+                    permisos: ["leer", "administrar"],  //Permisos incompatibles con el rol
+                    estado: "pendiente",
+                    aceptoCondiciones: true
+                },
+                {
+                    id: 4,
+                    nombre: "Ana",
+                    edad: 28,
+                    rol: "administrador",
+                    permisos: ["leer", "escribir", "administrar"],
+                    estado: "pendiente",
+                    aceptoCondiciones: false  //No aceptó condiciones
+                },
+                {
+                    id: "cinco",  //Error intencional en tipo de dato
+                    nombre: "Luis",
+                    edad: 35,
+                    rol: "moderador",
+                    permisos: ["leer", "moderar"],
+                    estado: "pendiente",
+                    aceptoCondiciones: true
+                },
+                {
+                    id: 6,
+                    nombre: "Sofia",
+                    edad: 22,
+                    rol: "usuario",
+                    permisos: ["leer"],
+                    estado: "pendiente",
+                    aceptoCondiciones: true
+                }
+            ];
+            
             console.clear();
-            console.log("Ejercicio 3 en desarrollo");
+            await ejecutarEjercicio3(solicitudes3);
             console.log(" ");
             prompt("Presione Enter para continuar...");
+            console.log(" ");
             break;
 
         case "4":

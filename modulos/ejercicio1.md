@@ -171,6 +171,14 @@ Inválidas: 1
 
 ---
 
+### Riesgos si los datos son incorrectos
+
+Si los datos ingresados no cumplen con el tipo esperado:
+- El programa podría tomar decisiones incorrectas.
+- Podrían producirse errores de lógica.
+- Se garantiza que estos errores no bloquean el sistema gracias al uso de try/catch.
+
+
 ## 9. Conclusión
 
 Este programa valida solicitudes de forma segura:

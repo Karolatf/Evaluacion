@@ -210,6 +210,14 @@ Ambos usan:
 
 ---
 
+### Riesgos si los datos son incorrectos
+
+Si los datos ingresados no cumplen con el tipo esperado:
+- El programa podría tomar decisiones incorrectas.
+- Podrían producirse errores de lógica.
+- Se garantiza que estos errores no bloquean el sistema gracias al uso de try/catch.
+
+
 ## 10. Conclusión
 
 Este programa procesa operaciones de forma segura:
